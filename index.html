@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Roman Numeral to Integer (Python)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #e6e6e6;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        ul {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🐍 Roman Numeral to Integer</h1>
+<h2>Python Program Using Dictionary</h2>
+
+<div class="container">
+
+<p>This program converts a <b>Roman numeral</b> into its corresponding <b>integer value</b> using a dictionary.</p>
+
+<pre>
+# Program to convert Roman numeral to Integer using dictionary
+
+def roman_to_integer(roman):
+    roman_dict = {
+        'I': 1,
+        'V': 5,
+        'X': 10,
+        'L': 50,
+        'C': 100,
+        'D': 500,
+        'M': 1000
+    }
+
+    total = 0
+    prev_value = 0
+
+    for ch in reversed(roman.upper()):
+        value = roman_dict[ch]
+
+        if value &lt; prev_value:
+            total -= value
+        else:
+            total += value
+
+        prev_value = value
+
+    return total
+
+
+# Main program
+roman_num = input("Enter a Roman numeral: ")
+print("Integer value:", roman_to_integer(roman_num))
+</pre>
+
+</div>
+
+</body>
+</html>
